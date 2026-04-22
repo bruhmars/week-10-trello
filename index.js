@@ -1,57 +1,20 @@
 const express = require("express"); 
 const jwt = require("jsonwebtoken"); 
 const {authmiddleware} = require("./middleware"); 
-
-//global counter 
-let USER_ID = 1; 
-let ORGANIZATION_ID = 1;
-let BOARD_ID = 1;  
-let ISSUES_ID = 1; 
-
-const users = [{
-    id: 1, 
-    username: "ojeswi", 
-    password: "121212"
-}];
-
-const organizations = [{
-    id:1, 
-    title: "100xdevs", 
-    description: "learning coding platform", 
-    admin: 1, 
-    members: [2]
-}, {
-    id:2, 
-    title: "mohis org", 
-    description: "experimenting", 
-    admin: 1, 
-    members: []
-}]; 
-
-const boards = [{
-    id:1, 
-    title: "100xschool website frontend", 
-    organizationId: 1
-}]; 
-
-const issues = [{
-    id: 1, 
-    title: "add dark mode", 
-    boardId: 1
-}, {
-    id: 2, 
-    title: "allow admins to create more cources", 
-    boardId: 1
-}]; 
+const {userModel, organizationModel} = require("./models");   
  
 const app = express(); 
 app.use(express.json()); 
 
 //CREATE    
-app.post("/signup", (req, res) => {
+app.post("/signup", async (req, res) => {
     const username = req.body.username;
     const password = req.body.password; 
-    const userExist = users.find(u => u.username === username); 
+
+    const userExist = await userModel.findOne({
+        username: username, 
+    }); 
+
     if(userExist){
         res.status(411).json({
             message: "user with this username already exists"
@@ -143,13 +106,13 @@ app.post("/add-members-to-organization", authmiddleware, (req, res) => {
     })
 })
 
-// app.post("/board", (req, res) => {
+app.post("/board", (req, res) => {
     
-// })
+})
 
-// app.post("/issues", (req, res) => {
+app.post("/issues", (req, res) => {
     
-// })
+})
 
 //READ
 app.get("/organization", authmiddleware, (req, res) => {
@@ -179,18 +142,18 @@ app.get("/organization", authmiddleware, (req, res) => {
     })
 })
 
-// app.get("/boards", (req, res) => {
+app.get("/boards", (req, res) => {
     
-// })
+})
 
-// app.get("/members", (req, res) => {
+app.get("/members", (req, res) => {
     
-// })
+})
 
-// //UPDATE
-// app.put("/issues", (req, res) => {
+//UPDATE
+app.put("/issues", (req, res) => {
 
-// })
+})
 
 //DELETE
 app.delete("/members", authmiddleware, (req, res) => {
